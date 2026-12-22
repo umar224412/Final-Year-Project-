@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | IntelligentMart.ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+<div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div class="flex items-center space-x-4">
+            <h1 class="text-3xl font-bold text-blue-400">Admin Dashboard</h1>
+            <span class="text-gray-600">|</span>
+            <a href="http://localhost:5000" target="_blank" 
+               class="flex items-center space-x-2 text-xs font-bold text-gray-400 hover:text-blue-400 transition border border-gray-700 hover:border-blue-500 px-3 py-1.5 rounded-lg">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                <span>Visit Website</span>
+            </a>
+        </div>
+        <div class="flex items-center space-x-3">
+            <span class="text-xs text-gray-500 hidden md:block">Admin Panel — IntelligentMart.ai</span>
+            <button onclick="logout()" class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded text-sm font-bold transition">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+            <p class="text-xs text-gray-400 uppercase">Total Products</p>
+            <p id="statProducts" class="text-2xl font-black text-blue-400">-</p>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+            <p class="text-xs text-gray-400 uppercase">Total Users</p>
+            <p id="statUsers" class="text-2xl font-black text-green-400">-</p>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+            <p class="text-xs text-gray-400 uppercase">Total Orders</p>
+            <p id="statOrders" class="text-2xl font-black text-yellow-400">-</p>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+            <p class="text-xs text-gray-400 uppercase">Total Revenue</p>
+            <p id="statRevenue" class="text-2xl font-black text-purple-400">-</p>
+        </div>
+    </div>
+
+    <!-- Nav Tabs -->
+    <div class="flex gap-3 mb-6 flex-wrap">
+        <button onclick="showSection('products')" id="btn-products" class="px-5 py-2 bg-blue-600 rounded-lg text-sm font-bold">Products</button>
+        <button onclick="showSection('orders')"   id="btn-orders"   class="px-5 py-2 bg-gray-700 rounded-lg text-sm font-bold">Orders</button>
+        <button onclick="showSection('feedback')" id="btn-feedback" class="px-5 py-2 bg-gray-700 rounded-lg text-sm font-bold">Feedback</button>
+        <button onclick="showSection('users')"    id="btn-users"    class="px-5 py-2 bg-gray-700 rounded-lg text-sm font-bold">Users</button>
+    </div>
+
+    <!-- ── PRODUCTS ── -->
+    <div id="products-section" class="bg-gray-800 p-6 rounded-xl">
+        <h2 class="text-xl font-bold mb-4">Add New Product</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <input type="text"   id="pTitle" placeholder="Product Title"  class="p-2 bg-gray-900 border border-gray-700 rounded">
+            <input type="text"   id="pImage" placeholder="Image URL"      class="p-2 bg-gray-900 border border-gray-700 rounded">
+            <input type="number" id="pPrice" placeholder="Price"          class="p-2 bg-gray-900 border border-gray-700 rounded">
+            <select id="pCategory" class="p-2 bg-gray-900 border border-gray-700 rounded text-white">
+                <option value="Laptops">💻 Laptops</option>
+                <option value="Smartphones">📱 Smartphones</option>
+                <option value="Audio">🎧 Audio Gear</option>
+            </select>
+            <textarea id="pDesc" placeholder="Description" class="p-2 bg-gray-900 border border-gray-700 rounded col-span-2"></textarea>
+            <button onclick="addProduct()" class="bg-green-600 hover:bg-green-700 col-span-2 py-2 rounded font-bold">Add Product</button>
+        </div>
+        <p id="productMsg" class="text-center text-sm mb-4 hidden"></p>
+        <table class="w-full text-left text-sm">
+            <thead><tr class="border-b border-gray-700 text-gray-400">
+                <th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2">Category</th><th class="p-2">Price</th><th class="p-2">Action</th>
+            </tr></thead>
+            <tbody id="productTable"><tr><td colspan="5" class="p-4 text-center text-gray-500">Loading...</td></tr></tbody>
+        </table>
+    </div>
+
+    <!-- ── ORDERS ── -->
+    <div id="orders-section" class="bg-gray-800 p-6 rounded-xl hidden">
+        <h2 class="text-xl font-bold mb-4">All Orders</h2>
+        <div id="ordersMsg" class="hidden text-center text-sm mb-4"></div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead><tr class="border-b border-gray-700 text-gray-400">
+                    <th class="p-2">ID</th>
+                    <th class="p-2">Product</th>
+                    <th class="p-2">Qty</th>
+                    <th class="p-2">Total</th>
+                    <th class="p-2">Customer</th>
+                    <th class="p-2">Phone</th>
+                    <th class="p-2">City</th>
+                    <th class="p-2">Address</th>
+                    <th class="p-2">Payment</th>
+                    <th class="p-2">Date</th>
+                </tr></thead>
+                <tbody id="ordersTable"><tr><td colspan="10" class="p-4 text-center text-gray-500">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ── FEEDBACK ── -->
+    <div id="feedback-section" class="bg-gray-800 p-6 rounded-xl hidden">
+        <h2 class="text-xl font-bold mb-4">Customer Feedback</h2>
+
+        <!-- AI Sentiment Summary -->
+        <div id="sentimentSummary" class="hidden mb-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Total Reviews</p>
+                    <p id="ssTotal" class="text-2xl font-black text-blue-400">-</p>
+                    <p id="ssAvg" class="text-xs text-yellow-400 font-bold mt-1"></p>
+                </div>
+                <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Positive</p>
+                    <p id="ssPositive" class="text-2xl font-black text-green-400">-</p>
+                    <p id="ssPositivePct" class="text-xs text-green-400/70 font-bold mt-1"></p>
+                </div>
+                <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Neutral</p>
+                    <p id="ssNeutral" class="text-2xl font-black text-gray-300">-</p>
+                    <p id="ssNeutralPct" class="text-xs text-gray-400 font-bold mt-1"></p>
+                </div>
+                <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Negative</p>
+                    <p id="ssNegative" class="text-2xl font-black text-red-400">-</p>
+                    <p id="ssNegativePct" class="text-xs text-red-400/70 font-bold mt-1"></p>
+                </div>
+            </div>
+            <!-- Sentiment distribution bar -->
+            <div class="w-full h-3 rounded-full overflow-hidden flex bg-gray-900 border border-gray-700">
+                <div id="ssBarPositive" class="bg-green-500 h-full transition-all" style="width:0%"></div>
+                <div id="ssBarNeutral" class="bg-gray-500 h-full transition-all" style="width:0%"></div>
+                <div id="ssBarNegative" class="bg-red-500 h-full transition-all" style="width:0%"></div>
+            </div>
+            <p class="text-[10px] text-gray-500 mt-2 text-right">Sentiment classified automatically by the AI module (TextBlob)</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead><tr class="border-b border-gray-700 text-gray-400">
+                    <th class="p-2">User</th>
+                    <th class="p-2">Product</th>
+                    <th class="p-2">Rating</th>
+                    <th class="p-2">Review</th>
+                    <th class="p-2">Sentiment</th>
+                </tr></thead>
+                <tbody id="feedbackTable"><tr><td colspan="5" class="p-4 text-center text-gray-500">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div id="users-section" class="bg-gray-800 p-6 rounded-xl hidden">
+        <h2 id="userFormTitle" class="text-xl font-bold mb-4">Add User</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <input type="text"  id="uName"    placeholder="Name"           class="p-2 bg-gray-900 border border-gray-700 rounded">
+            <input type="email" id="uEmail"   placeholder="Email"          class="p-2 bg-gray-900 border border-gray-700 rounded">
+            <input type="text"  id="uContact" placeholder="Contact Number" class="p-2 bg-gray-900 border border-gray-700 rounded col-span-2">
+            <button id="userSubmitBtn" onclick="submitUser()" class="bg-purple-600 hover:bg-purple-700 col-span-2 py-2 rounded font-bold">Add User</button>
+            <button id="userCancelBtn" onclick="cancelEditUser()" class="hidden bg-gray-600 hover:bg-gray-500 col-span-2 py-2 rounded font-bold">Cancel</button>
+        </div>
+        <p id="userMsg" class="text-center text-sm mb-4 hidden"></p>
+        <table class="w-full text-left text-sm">
+            <thead><tr class="border-b border-gray-700 text-gray-400">
+                <th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2">Email</th><th class="p-2">Contact</th><th class="p-2 text-right">Actions</th>
+            </tr></thead>
+            <tbody id="userTable"><tr><td colspan="5" class="p-4 text-center text-gray-500">Loading...</td></tr></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    const token = localStorage.getItem('adminToken');
+    if (!token) window.location.href = '/admin-login.html';
+
+    function authHeaders() {
+        return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+    }
+
+    function logout() {
+        localStorage.removeItem('adminToken');
+        window.location.href = '/admin-login.html';
+    }
+
+    const sections = ['products','orders','feedback','users'];
+    function showSection(s) {
+        sections.forEach(x => {
+            document.getElementById(x + '-section').classList.toggle('hidden', x !== s);
+            document.getElementById('btn-' + x).className = `px-5 py-2 rounded-lg text-sm font-bold ${x === s ? 'bg-blue-600' : 'bg-gray-700'}`;
+        });
+        if (s === 'products') loadProducts();
+        if (s === 'orders')   loadOrders();
+        if (s === 'feedback') loadFeedback();
+        if (s === 'users')    loadUsers();
+    }
+
+    function showMsg(id, text, isError = false) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = `text-center text-sm mb-4 ${isError ? 'text-red-400' : 'text-green-400'}`;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // ── Stats ─────────────────────────────────────────────────────────
+    async function loadStats() {
+        try {
+            const [products, users, orders] = await Promise.all([
+                fetch('/api/products').then(r => r.json()),
+                fetch('/api/admin/get-users', { headers: authHeaders() }).then(r => r.json()),
+                fetch('/api/admin/orders', { headers: authHeaders() }).then(r => r.json())
+            ]);
+            document.getElementById('statProducts').textContent = products.length;
+            document.getElementById('statUsers').textContent = users.length;
+            document.getElementById('statOrders').textContent = orders.length;
+            const revenue = orders.reduce((sum, o) => sum + Number(o.TotalPrice), 0);
+            document.getElementById('statRevenue').textContent = 'Rs ' + revenue.toLocaleString();
+        } catch {}
+    }
+
+    // ── Products ──────────────────────────────────────────────────────
+    async function loadProducts() {
+        const res = await fetch('/api/products');
+        const products = await res.json();
+        document.getElementById('productTable').innerHTML = products.length === 0
+            ? '<tr><td colspan="5" class="p-4 text-center text-gray-500">No products found</td></tr>'
+            : products.map(p => `
+                <tr class="border-b border-gray-700 hover:bg-gray-700/30">
+                    <td class="p-2 text-gray-400">${p.ProductID}</td>
+                    <td class="p-2 font-semibold">${p.ProductName}</td>
+                    <td class="p-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold
+                            ${p.Category === 'Laptops' ? 'bg-blue-500/20 text-blue-400' :
+                              p.Category === 'Smartphones' ? 'bg-green-500/20 text-green-400' :
+                              'bg-purple-500/20 text-purple-400'}">
+                            ${p.Category || 'General'}
+                        </span>
+                    </td>
+                    <td class="p-2 text-green-400">Rs ${Number(p.Price).toLocaleString()}</td>
+                    <td class="p-2">
+                        <button onclick="deleteProduct(${p.ProductID})"
+                            class="text-xs bg-red-600 hover:bg-red-700 px-3 py-1 rounded">Delete</button>
+                    </td>
+                </tr>`).join('');
+    }
+
+    async function addProduct() {
+        const data = {
+            title: document.getElementById('pTitle').value.trim(),
+            image: document.getElementById('pImage').value.trim(),
+            price: document.getElementById('pPrice').value,
+            desc:  document.getElementById('pDesc').value.trim()
+        };
+        if (!data.title || !data.image || !data.price || !data.desc)
+            return showMsg('productMsg', 'Please fill in all required fields', true);
+
+        const res = await fetch('/api/admin/add-product', { method: 'POST', headers: authHeaders(), body: JSON.stringify(data) });
+        const result = await res.json();
+        if (res.ok) {
+            showMsg('productMsg', result.message);
+            ['pTitle','pImage','pPrice','pDesc'].forEach(id => document.getElementById(id).value = '');
+            loadProducts(); loadStats();
+        } else {
+            showMsg('productMsg', result.message || 'Error', true);
+            if (res.status === 403) logout();
+        }
+    }
+
+    async function deleteProduct(id) {
+        if (!confirm('Are you sure you want to delete this product?')) return;
+        const res = await fetch(`/api/admin/delete-product/${id}`, { method: 'DELETE', headers: authHeaders() });
+        const result = await res.json();
+        showMsg('productMsg', result.message, !res.ok);
+        loadProducts(); loadStats();
+    }
+
+    // ── Orders ────────────────────────────────────────────────────────
+    async function loadOrders() {
+        const res = await fetch('/api/admin/orders', { headers: authHeaders() });
+        if (res.status === 403) return logout();
+        const orders = await res.json();
+        document.getElementById('ordersTable').innerHTML = orders.length === 0
+            ? '<tr><td colspan="8" class="p-4 text-center text-gray-500">No orders received yet</td></tr>'
+            : orders.map(o => `
+                <tr class="border-b border-gray-700 hover:bg-gray-700/30">
+                    <td class="p-2 text-gray-400">#${o.OrderID}</td>
+                    <td class="p-2 font-semibold">${o.ProductName}</td>
+                    <td class="p-2">${o.Quantity}</td>
+                    <td class="p-2 text-green-400">Rs ${Number(o.TotalPrice).toLocaleString()}</td>
+                    <td class="p-2">${o.CustomerName}</td>
+                    <td class="p-2 text-blue-300">${o.Phone || '-'}</td>
+                    <td class="p-2">${o.City}</td>
+                    <td class="p-2 text-gray-300 text-xs max-w-[150px]">${o.Address || '-'}</td>
+                    <td class="p-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold ${o.Payment === 'cod' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-blue-500/20 text-blue-400'}">
+                            ${o.Payment === 'cod' ? 'COD' : 'Digital'}
+                        </span>
+                    </td>
+                    <td class="p-2 text-gray-400 text-xs">${new Date(o.OrderDate).toLocaleDateString('en-PK')}</td>
+                </tr>`).join('');
+    }
+
+    // ── Feedback ──────────────────────────────────────────────────────
+    async function loadFeedback() {
+        const res = await fetch('/api/admin/feedback', { headers: authHeaders() });
+        if (res.status === 403) return logout();
+        const feedbacks = await res.json();
+
+        // Build AI sentiment summary
+        const summaryEl = document.getElementById('sentimentSummary');
+        if (feedbacks.length) {
+            const pos = feedbacks.filter(f => f.Sentiment === 'Positive').length;
+            const neg = feedbacks.filter(f => f.Sentiment === 'Negative').length;
+            const neu = feedbacks.length - pos - neg;
+            const pct = n => Math.round((n / feedbacks.length) * 100);
+            const avg = feedbacks.reduce((s, f) => s + f.Rating, 0) / feedbacks.length;
+
+            document.getElementById('ssTotal').textContent = feedbacks.length;
+            document.getElementById('ssAvg').textContent = `${avg.toFixed(1)} ★ average rating`;
+            document.getElementById('ssPositive').textContent = pos;
+            document.getElementById('ssPositivePct').textContent = pct(pos) + '%';
+            document.getElementById('ssNeutral').textContent = neu;
+            document.getElementById('ssNeutralPct').textContent = pct(neu) + '%';
+            document.getElementById('ssNegative').textContent = neg;
+            document.getElementById('ssNegativePct').textContent = pct(neg) + '%';
+            document.getElementById('ssBarPositive').style.width = pct(pos) + '%';
+            document.getElementById('ssBarNeutral').style.width = pct(neu) + '%';
+            document.getElementById('ssBarNegative').style.width = pct(neg) + '%';
+            summaryEl.classList.remove('hidden');
+        } else {
+            summaryEl.classList.add('hidden');
+        }
+
+        document.getElementById('feedbackTable').innerHTML = feedbacks.length === 0
+            ? '<tr><td colspan="5" class="p-4 text-center text-gray-500">No feedback submitted yet</td></tr>'
+            : feedbacks.map(f => `
+                <tr class="border-b border-gray-700 hover:bg-gray-700/30">
+                    <td class="p-2">${f.UserName || 'Guest'}</td>
+                    <td class="p-2 font-semibold">${f.ProductName || '-'}</td>
+                    <td class="p-2">${'⭐'.repeat(f.Rating)}</td>
+                    <td class="p-2 text-gray-300 max-w-xs">${f.ReviewText}</td>
+                    <td class="p-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold
+                            ${f.Sentiment === 'Positive' ? 'bg-green-500/20 text-green-400' :
+                              f.Sentiment === 'Negative' ? 'bg-red-500/20 text-red-400' :
+                              'bg-gray-500/20 text-gray-400'}">
+                            ${f.Sentiment || 'Neutral'}
+                        </span>
+                    </td>
+                </tr>`).join('');
+    }
+
+    // ── Users ─────────────────────────────────────────────────────────
+    let usersCache = [];
+    let editingUserId = null;
+
+    async function loadUsers() {
+        const res = await fetch('/api/admin/get-users', { headers: authHeaders() });
+        if (res.status === 403) return logout();
+        usersCache = await res.json();
+        document.getElementById('userTable').innerHTML = usersCache.length === 0
+            ? '<tr><td colspan="5" class="p-4 text-center text-gray-500">No users found</td></tr>'
+            : usersCache.map(u => `
+                <tr class="border-b border-gray-700 hover:bg-gray-700/30">
+                    <td class="p-2 text-gray-400">${u.UserID}</td>
+                    <td class="p-2">${u.Name}</td>
+                    <td class="p-2">${u.Email}</td>
+                    <td class="p-2">${u.Contact || '-'}</td>
+                    <td class="p-2 text-right whitespace-nowrap">
+                        <button onclick="editUser(${u.UserID})" class="px-3 py-1 bg-blue-600 hover:bg-blue-700 rounded text-xs font-bold mr-1">Edit</button>
+                        <button onclick="deleteUser(${u.UserID})" class="px-3 py-1 bg-red-600 hover:bg-red-700 rounded text-xs font-bold">Delete</button>
+                    </td>
+                </tr>`).join('');
+    }
+
+    function editUser(id) {
+        const u = usersCache.find(x => x.UserID === id);
+        if (!u) return;
+        editingUserId = id;
+        document.getElementById('uName').value = u.Name;
+        document.getElementById('uEmail').value = u.Email;
+        document.getElementById('uContact').value = u.Contact || '';
+        document.getElementById('userFormTitle').textContent = `Edit User #${id}`;
+        document.getElementById('userSubmitBtn').textContent = 'Update User';
+        document.getElementById('userCancelBtn').classList.remove('hidden');
+        document.getElementById('users-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditUser() {
+        editingUserId = null;
+        ['uName','uEmail','uContact'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('userFormTitle').textContent = 'Add User';
+        document.getElementById('userSubmitBtn').textContent = 'Add User';
+        document.getElementById('userCancelBtn').classList.add('hidden');
+        document.getElementById('userMsg').classList.add('hidden');
+    }
+
+    async function submitUser() {
+        const data = {
+            name: document.getElementById('uName').value.trim(),
+            email: document.getElementById('uEmail').value.trim(),
+            contact: document.getElementById('uContact').value.trim()
+        };
+        if (!data.name || !data.email || (!editingUserId && !data.contact))
+            return showMsg('userMsg', 'Please fill in all required fields', true);
+
+        const url = editingUserId ? `/api/admin/update-user/${editingUserId}` : '/api/admin/add-user';
+        const method = editingUserId ? 'PUT' : 'POST';
+
+        const res = await fetch(url, { method, headers: authHeaders(), body: JSON.stringify(data) });
+        const result = await res.json();
+        if (res.ok) {
+            showMsg('userMsg', result.message);
+            cancelEditUser();
+            loadUsers(); loadStats();
+        } else {
+            showMsg('userMsg', result.message || 'Error', true);
+        }
+    }
+
+    async function deleteUser(id) {
+        if (!confirm(`Are you sure you want to delete user #${id}? Their reviews will also be removed. This cannot be undone.`)) return;
+        const res = await fetch(`/api/admin/delete-user/${id}`, { method: 'DELETE', headers: authHeaders() });
+        const result = await res.json();
+        if (res.ok) {
+            showMsg('userMsg', result.message);
+            if (editingUserId === id) cancelEditUser();
+            loadUsers(); loadStats();
+        } else {
+            showMsg('userMsg', result.message || 'Error', true);
+        }
+    }
+
+    // Page load
+    window.onload = () => { loadStats(); loadProducts(); };
+</script>
+</body>
+</html>

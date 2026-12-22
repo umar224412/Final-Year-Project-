@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | IntelligentMart.ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0b0e14] text-white flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md p-8 space-y-6 bg-[#161b22] rounded-xl shadow-lg border border-gray-700">
+        <h2 class="text-2xl font-bold text-center text-blue-400">Admin Access</h2>
+        <p class="text-center text-gray-400">Enter your credentials to manage the platform</p>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm text-gray-300">Username</label>
+                <input type="text" id="user" required
+                    class="w-full px-4 py-2 mt-1 bg-[#0d1117] border border-gray-600 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-300">Password</label>
+                <input type="password" id="pass" required
+                    class="w-full px-4 py-2 mt-1 bg-[#0d1117] border border-gray-600 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <button id="loginBtn" onclick="doLogin()"
+                class="w-full py-2 bg-blue-600 hover:bg-blue-700 transition rounded font-semibold text-white">
+                Login
+            </button>
+        </div>
+        <p id="errorMsg" class="text-red-400 text-sm text-center hidden">Invalid Username or Password!</p>
+    </div>
+
+    <script>
+        // Redirect to dashboard if already logged in
+        if (localStorage.getItem('adminToken')) {
+            window.location.href = '/admin-dashboard';
+        }
+
+        async function doLogin() {
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.textContent = 'Logging in...';
+            document.getElementById('errorMsg').classList.add('hidden');
+
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('user').value,
+                        password: document.getElementById('pass').value
+                    })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.token) {
+                    localStorage.setItem('adminToken', data.token);
+                    window.location.href = '/admin-dashboard';
+                } else {
+                    document.getElementById('errorMsg').classList.remove('hidden');
+                }
+            } catch (err) {
+                document.getElementById('errorMsg').textContent = 'Unable to connect to server. Please try again.';
+                document.getElementById('errorMsg').classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Login';
+            }
+        }
+
+        // Allow login with the Enter key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') doLogin();
+        });
+    </script>
+</body>
+</html>
