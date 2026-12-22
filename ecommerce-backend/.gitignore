@@ -13,3 +13,5 @@ ecommerce-backend/node_modules/
 ml_env/
 ecommerce-backend/ml_env/
 .envgit reset --soft HEAD~1
+.env
+database_backup.sql
