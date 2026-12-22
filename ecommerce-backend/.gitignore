@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+node_modules/
+.DS_Store
+node_modules/
+ecommerce-backend/node_modules/
+.envgit reset --soft HEAD~1
+node_modules/
+ecommerce-backend/node_modules/
+ml_env/
+ecommerce-backend/ml_env/
+.envgit reset --soft HEAD~1
