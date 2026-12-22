@@ -1,0 +1,6 @@
+Ab browser mein kholein:
+
+Website: http://localhost:5000
+Admin panel: http://localhost:5000/admin-login.html
+project start karna k liya terminal ma [npm install
+npm start] ya run kary

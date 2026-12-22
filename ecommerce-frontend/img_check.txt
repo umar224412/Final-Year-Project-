@@ -1,0 +1,9 @@
+Unsplash image check (for Acoustic Core Studio)
+
+Current URL in index.html:
+https://images.unsplash.com/photo-1558089687-f282ffcbc1d5?auto=format&fit=crop&w=500&q=80
+
+Fix suggestion:
+- Replace this URL with any other Unsplash image URL that loads in your browser.
+- Verify by opening the URL directly (Ctrl+L -> paste URL) and checking Network status in DevTools.
+

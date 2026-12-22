@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelligentMart.AI — Next Gen Electronics</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+
+        /* NAV */
+        .top-bar { background:#111; color:#fff; font-size:11px; text-align:center; padding:8px; letter-spacing:2px; }
+        .navbar { background:#fff; border-bottom:1px solid #e5e5e5; position:sticky; top:0; z-index:100; }
+        .nav-inner { max-width:1400px; margin:0 auto; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+        .logo { font-size:22px; font-weight:900; letter-spacing:-1px; color:#111; cursor:pointer; }
+        .logo span { color:#2563EB; }
+        .nav-links a { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#333; text-decoration:none; margin:0 20px; transition:color .2s; }
+        .nav-links a:hover { color:#2563EB; }
+        .nav-icons { display:flex; align-items:center; gap:20px; }
+        .nav-icons a { color:#111; text-decoration:none; font-size:16px; position:relative; }
+        .cart-badge { position:absolute; top:-6px; right:-8px; background:#2563EB; color:#fff; font-size:9px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+        .user-btn { font-size:11px; font-weight:700; letter-spacing:1px; color:#111; cursor:pointer; text-transform:uppercase; }
+
+        /* HERO */
+        .hero { background:#0A0F1E; min-height:85vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; overflow:hidden; }
+        .hero-left { padding:80px 60px 80px 80px; }
+        .hero-tag { display:inline-block; background:#2563EB; color:#fff; font-size:10px; font-weight:700; letter-spacing:3px; padding:6px 16px; border-radius:2px; margin-bottom:24px; }
+        .hero-title { font-size:64px; font-weight:900; line-height:1.05; color:#fff; letter-spacing:-2px; margin-bottom:20px; }
+        .hero-title span { color:#2563EB; }
+        .hero-sub { font-size:15px; color:#94A3B8; line-height:1.7; max-width:420px; margin-bottom:40px; }
+        .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+        .btn-primary { background:#fff; color:#111; font-size:11px; font-weight:800; letter-spacing:2px; padding:16px 36px; text-decoration:none; text-transform:uppercase; transition:all .2s; border:2px solid #fff; }
+        .btn-primary:hover { background:#2563EB; border-color:#2563EB; color:#fff; }
+        .btn-outline { background:transparent; color:#fff; font-size:11px; font-weight:800; letter-spacing:2px; padding:16px 36px; text-decoration:none; text-transform:uppercase; border:2px solid rgba(255,255,255,0.3); transition:all .2s; }
+        .btn-outline:hover { border-color:#fff; }
+        .hero-right { height:85vh; background:#0F172A; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+        .hero-img-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:40px; width:100%; }
+        .hero-img-card { background:#1E293B; border-radius:8px; padding:24px; text-align:center; border:1px solid #334155; }
+        .hero-img-card img { width:100%; height:140px; object-fit:cover; border-radius:4px; margin-bottom:12px; }
+        .hero-img-card p { font-size:11px; color:#94A3B8; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+        .hero-img-card span { font-size:13px; color:#fff; font-weight:700; }
+        .hero-stats { display:flex; gap:40px; margin-top:48px; padding-top:48px; border-top:1px solid rgba(255,255,255,0.1); }
+        .stat-item p { font-size:28px; font-weight:900; color:#fff; margin:0; }
+        .stat-item span { font-size:11px; color:#64748B; letter-spacing:1px; text-transform:uppercase; }
+
+        /* CATEGORY STRIP */
+        .cat-strip { background:#fff; border-bottom:1px solid #f1f1f1; padding:0; }
+        .cat-strip-inner { max-width:1400px; margin:0 auto; padding:0 32px; display:flex; }
+        .cat-btn { padding:18px 32px; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#666; border:none; background:none; cursor:pointer; border-bottom:3px solid transparent; transition:all .2s; }
+        .cat-btn.active, .cat-btn:hover { color:#111; border-bottom-color:#2563EB; }
+
+        /* PRODUCTS */
+        .section { max-width:1400px; margin:0 auto; padding:60px 32px; }
+        .section-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; border-bottom:1px solid #e5e5e5; padding-bottom:20px; }
+        .section-title { font-size:28px; font-weight:900; color:#111; letter-spacing:-1px; }
+        .section-sub { font-size:12px; color:#999; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+        .view-all { font-size:11px; font-weight:700; letter-spacing:1px; color:#2563EB; text-decoration:none; text-transform:uppercase; border-bottom:1px solid #2563EB; padding-bottom:2px; }
+
+        /* PRODUCT CARD */
+        .products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+        .product-card { cursor:pointer; group; }
+        .product-card:hover .product-img img { transform:scale(1.05); }
+        .product-img { background:#F8F8F8; overflow:hidden; aspect-ratio:3/4; position:relative; margin-bottom:16px; border:1px solid #f0f0f0; }
+        .product-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+        .product-badge { position:absolute; top:12px; left:12px; background:#111; color:#fff; font-size:9px; font-weight:800; letter-spacing:2px; padding:4px 10px; text-transform:uppercase; }
+        .product-badge.sale { background:#EF4444; }
+        .product-actions { position:absolute; bottom:12px; left:12px; right:12px; display:flex; gap:8px; opacity:0; transition:opacity .3s; }
+        .product-card:hover .product-actions { opacity:1; }
+        .action-btn { flex:1; background:#fff; color:#111; font-size:10px; font-weight:700; letter-spacing:1px; padding:10px; text-transform:uppercase; border:none; cursor:pointer; transition:all .2s; }
+        .action-btn:hover { background:#2563EB; color:#fff; }
+        .product-info { padding:0 4px; }
+        .product-cat { font-size:10px; color:#999; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+        .product-name { font-size:14px; font-weight:700; color:#111; margin-bottom:8px; line-height:1.3; }
+        .product-price { font-size:15px; font-weight:800; color:#111; }
+
+        /* DARK BANNER */
+        .dark-banner { background:#0A0F1E; padding:80px 0; }
+        .dark-banner-inner { max-width:1400px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+        .banner-tag { font-size:10px; font-weight:700; letter-spacing:3px; color:#2563EB; text-transform:uppercase; margin-bottom:16px; }
+        .banner-title { font-size:42px; font-weight:900; color:#fff; letter-spacing:-1px; line-height:1.1; margin-bottom:20px; }
+        .banner-desc { font-size:14px; color:#64748B; line-height:1.8; margin-bottom:32px; }
+        .banner-features { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .feature-item { display:flex; align-items:center; gap:10px; }
+        .feature-dot { width:6px; height:6px; background:#2563EB; border-radius:50%; flex-shrink:0; }
+        .feature-text { font-size:12px; color:#94A3B8; font-weight:500; }
+        .banner-visual { background:#0F172A; border:1px solid #1E293B; border-radius:12px; padding:32px; }
+        .spec-row { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #1E293B; }
+        .spec-label { font-size:12px; color:#64748B; font-weight:500; }
+        .spec-val { font-size:12px; color:#fff; font-weight:700; }
+
+        /* WHITE FEATURE STRIP -->
+        .feature-strip { background:#fff; padding:60px 0; border-top:1px solid #f1f1f1; border-bottom:1px solid #f1f1f1; }
+        .feature-strip-inner { max-width:1400px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(4,1fr); gap:40px; }
+        .feat-box { text-align:center; padding:20px; }
+        .feat-icon { font-size:24px; color:#2563EB; margin-bottom:16px; }
+        .feat-title { font-size:13px; font-weight:800; color:#111; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+        .feat-desc { font-size:12px; color:#999; line-height:1.6; }
+
+        /* FOOTER */
+        footer { background:#111; color:#fff; padding:60px 0 30px; }
+        .footer-inner { max-width:1400px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:40px; }
+        .footer-brand .logo { color:#fff; margin-bottom:16px; display:block; }
+        .footer-desc { font-size:13px; color:#64748B; line-height:1.8; }
+        .footer-col h4 { font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:#fff; margin-bottom:20px; }
+        .footer-col a { display:block; font-size:13px; color:#64748B; text-decoration:none; margin-bottom:10px; transition:color .2s; }
+        .footer-col a:hover { color:#fff; }
+        .footer-bottom { max-width:1400px; margin:0 auto; padding:20px 32px 0; border-top:1px solid #222; display:flex; justify-content:space-between; align-items:center; }
+        .footer-bottom p { font-size:12px; color:#64748B; }
+    </style>
+</head>
+<body style="margin:0; background:#fff;">
+
+    <!-- Top Bar -->
+    <div class="top-bar">FREE DELIVERY ON ORDERS ABOVE RS 5,000 &nbsp;|&nbsp; AI-POWERED SHOPPING EXPERIENCE</div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="logo" onclick="window.location.href='index.html'">
+                Intelligent<span>Mart</span><span style="font-size:14px;color:#64748B;">.ai</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#laptops">Laptops</a>
+                <a href="#smartphones">Smartphones</a>
+                <a href="#audio">Audio</a>
+                <a href="review.html">Reviews</a>
+                <a id="adminLink" href="/admin-login.html" style="display:none;color:#EF4444;">Admin</a>
+            </div>
+            <div class="nav-icons">
+                <span id="userBtn" class="user-btn" onclick="handleAuthClick()">Login</span>
+                <a href="cart.html" style="position:relative;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCountBadge" class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-tag">✦ AI-Powered Marketplace</div>
+            <h1 class="hero-title">Next-Gen<br>Tech,<br><span>Intelligently</span><br>Curated.</h1>
+            <p class="hero-sub">Discover the finest laptops, smartphones, and audio gear — handpicked by AI for the modern generation.</p>
+            <div class="hero-btns">
+                <a href="#laptops" class="btn-primary">Shop Now</a>
+                <a href="#audio" class="btn-outline">Explore Audio</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><p>500+</p><span>Products</span></div>
+                <div class="stat-item"><p>50K+</p><span>Customers</span></div>
+                <div class="stat-item"><p>4.9★</p><span>Rating</span></div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-img-grid">
+                <div class="hero-img-card">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=400&q=80" alt="Laptop">
+                    <p>Featured</p>
+                    <span>Neural Book Pro</span>
+                </div>
+                <div class="hero-img-card">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=80" alt="Phone">
+                    <p>New Arrival</p>
+                    <span>HyperPhone X1</span>
+                </div>
+                <div class="hero-img-card">
+                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80" alt="Audio">
+                    <p>Best Seller</p>
+                    <span>CyberSound Pods</span>
+                </div>
+                <div class="hero-img-card" style="background:#1D4ED8;border-color:#1D4ED8;">
+                    <div style="height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                        <p style="font-size:32px;font-weight:900;color:#fff;margin:0;">30%</p>
+                        <p style="font-size:12px;color:#BFDBFE;margin:8px 0 0;letter-spacing:2px;">OFF SALE</p>
+                    </div>
+                    <p style="color:#BFDBFE;">Limited Time</p>
+                    <span style="color:#fff;">Shop Sale Items</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Strip -->
+    <div class="cat-strip">
+        <div class="cat-strip-inner">
+            <button class="cat-btn active" onclick="scrollTo('#laptops')">💻 Laptops</button>
+            <button class="cat-btn" onclick="scrollTo('#smartphones')">📱 Smartphones</button>
+            <button class="cat-btn" onclick="scrollTo('#audio')">🎧 Audio Gear</button>
+        </div>
+    </div>
+
+    <!-- LAPTOPS -->
+    <div id="laptops" class="section">
+        <div class="section-header">
+            <div>
+                <div class="section-sub">Category</div>
+                <div class="section-title">Next-Gen Laptops</div>
+            </div>
+            <a href="#laptops" class="view-all">View All →</a>
+        </div>
+        <div class="products-grid">
+            <div class="product-card" onclick="goToDetail('Neural Book Pro')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80" alt="Neural Book Pro">
+                    <span class="product-badge">New</span>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation();addToCart('Neural Book Pro',249999)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-cat">Laptops</div>
+                    <div class="product-name">Neural Book Pro</div>
+                    <div class="product-price">Rs 249,999</div>
+                </div>
+            </div>
+            <div class="product-card" onclick="goToDetail('CyberBlade 16')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=500&q=80" alt="CyberBlade 16">
+                    <span class="product-badge sale">Hot</span>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation();addToCart('CyberBlade 16',385000)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-cat">Laptops</div>
+                    <div class="product-name">CyberBlade 16</div>
+                    <div class="product-price">Rs 385,000</div>
+                </div>
+            </div>
+            <div class="product-card" onclick="goToDetail('Matrix Air Slim')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=500&q=80" alt="Matrix Air Slim">
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation();addToCart('Matrix Air Slim',195000)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-cat">Laptops</div>
+                    <div class="product-name">Matrix Air Slim</div>
+                    <div class="product-price">Rs 195,000</div>
+                </div>
+            </div>
+            <div class="product-card" onclick="goToDetail('Quantum Workstation v5')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=500&q=80" alt="Quantum Workstation">
+                    <span class="product-badge">Pro</span>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation();addToCart('Quantum Workstation v5',520000)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-cat">Laptops</div>
+                    <div class="product-name">Quantum Workstation v5</div>
+                    <div class="product-price">Rs 520,000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DARK BANNER -->
+    <div class="dark-banner">
+        <div class="dark-banner-inner">
+            <div>
+                <div class="banner-tag">✦ Why IntelligentMart.ai</div>
+                <h2 class="banner-title">Technology That<br>Defines You.</h2>
+                <p class="banner-desc">We source only the best-in-class electronics, verified by our AI quality engine. Every product is tested, reviewed, and certified before it reaches you.</p>
+                <div class="banner-features">
+                    <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">AI-Verified Products</span></div>
+                    <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">7-Day Easy Returns</span></div>
+                    <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">Genuine Warranty</span></div>
+                    <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">Nationwide Delivery</span></div>
+                </div>
+            </div>
+            <div class="banner-visual">
+                <div style="font-size:11px;color:#2563EB;font-weight:700;letter-spacing:2px;margin-bottom:20px;">AI QUALITY REPORT</div>
+                <div class="spec-row"><span class="spec-label">Quality Score</span><span class="spec-val" style="color:#22C55E;">98/100 ✓</span></div>
+                <div class="spec-row"><span class="spec-label">Verified Reviews</span><span class="spec-val">4.9 ★★★★★</span></div>
+                <div class="spec-row"><span class="spec-label">Delivery Time</span><span class="spec-val">2-3 Business Days</span></div>
+                <div class="spec-row"><span class="spec-label">Return Policy</span><span class="spec-val">7 Days Free</span></div>
+                <div class="spec-row" style="border:none;"><span class="spec-label">Support</span><span class="spec-val">24/7 Available</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMARTPHONES -->
+    <div id="smartphones" class="section">
+        <div class="section-header">
+            <div>
+                <div class="section-sub">Category</div>
+                <div class="section-title">Smartphones</div>
+            </div>
+            <a href="#smartphones" class="view-all">View All →</a>
+        </div>
+        <div class="products-grid" style="grid-template-columns:repeat(2,1fr);max-width:700px;">
+            <div class="product-card" onclick="goToDetail('HyperPhone X1')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="HyperPhone X1">
+                    <span class="product-badge sale">Hot</span>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation();addToCart('HyperPhone X1',189000)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-cat">Smartphones</div>
+                    <div class="product-name">HyperPhone X1</div>
+                    <div class="product-price">Rs 189,000</div>
+                </div>
+            </div>
+            <div class="product-card" onclick="goToDetail('Nova Fold Z')">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80" alt="Nova Fold Z">
+                    <span class="product-badge">New</span>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation();addToCart('Nova Fold Z',340000)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-cat">Smartphones</div>
+                    <div class="product-name">Nova Fold Z</div>
+                    <div class="product-price">Rs 340,000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <div id="audio" class="section" style="background:#F8F8F8;max-width:100%;padding:60px 0;">
+        <div style="max-width:1400px;margin:0 auto;padding:0 32px;">
+            <div class="section-header">
+                <div>
+                    <div class="section-sub">Category</div>
+                    <div class="section-title">Audio Gear</div>
+                </div>
+                <a href="#audio" class="view-all">View All →</a>
+            </div>
+            <div class="products-grid" style="grid-template-columns:repeat(5,1fr);gap:20px;">
+                <div class="product-card" onclick="goToDetail('CyberSound Audio Pods')">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80" alt="">
+                    <div class="product-actions"><button class="action-btn" onclick="event.stopPropagation();addToCart('CyberSound Audio Pods',24500)">Add to Cart</button></div></div>
+                    <div class="product-info"><div class="product-cat">Audio</div><div class="product-name">CyberSound Audio Pods</div><div class="product-price">Rs 24,500</div></div>
+                </div>
+                <div class="product-card" onclick="goToDetail('Sonic Boom Over-Ear')">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80" alt="">
+                    <div class="product-actions"><button class="action-btn" onclick="event.stopPropagation();addToCart('Sonic Boom Over-Ear',58000)">Add to Cart</button></div></div>
+                    <div class="product-info"><div class="product-cat">Audio</div><div class="product-name">Sonic Boom Over-Ear</div><div class="product-price">Rs 58,000</div></div>
+                </div>
+                <div class="product-card" onclick="goToDetail('Pulse Buds Zero')">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=500&q=80" alt="">
+                    <div class="product-actions"><button class="action-btn" onclick="event.stopPropagation();addToCart('Pulse Buds Zero',14000)">Add to Cart</button></div></div>
+                    <div class="product-info"><div class="product-cat">Audio</div><div class="product-name">Pulse Buds Zero</div><div class="product-price">Rs 14,000</div></div>
+                </div>
+                <div class="product-card" onclick="goToDetail('Helix Soundbar Matrix')">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80" alt="">
+                    <div class="product-actions"><button class="action-btn" onclick="event.stopPropagation();addToCart('Helix Soundbar Matrix',89000)">Add to Cart</button></div></div>
+                    <div class="product-info"><div class="product-cat">Audio</div><div class="product-name">Helix Soundbar Matrix</div><div class="product-price">Rs 89,000</div></div>
+                </div>
+                <div class="product-card" onclick="goToDetail('Acoustic Core Studio')">
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1762342210626-b2ffdefad170?auto=format&fit=crop&w=500&q=80" alt="">
+                    <div class="product-actions"><button class="action-btn" onclick="event.stopPropagation();addToCart('Acoustic Core Studio',120000)">Add to Cart</button></div></div>
+                    <div class="product-info"><div class="product-cat">Audio</div><div class="product-name">Acoustic Core Studio</div><div class="product-price">Rs 120,000</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURE STRIP -->
+    <div class="feature-strip">
+        <div class="feature-strip-inner">
+            <div class="feat-box">
+                <div class="feat-icon"><i class="fas fa-truck"></i></div>
+                <div class="feat-title">Free Delivery</div>
+                <div class="feat-desc">On all orders above Rs 5,000 across Pakistan</div>
+            </div>
+            <div class="feat-box">
+                <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="feat-title">Genuine Products</div>
+                <div class="feat-desc">AI-verified authenticity on every item</div>
+            </div>
+            <div class="feat-box">
+                <div class="feat-icon"><i class="fas fa-undo"></i></div>
+                <div class="feat-title">Easy Returns</div>
+                <div class="feat-desc">7-day hassle-free return policy</div>
+            </div>
+            <div class="feat-box">
+                <div class="feat-icon"><i class="fas fa-headset"></i></div>
+                <div class="feat-title">24/7 Support</div>
+                <div class="feat-desc">Expert support whenever you need it</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo">Intelligent<span style="color:#2563EB;">Mart</span><span style="font-size:14px;color:#64748B;">.ai</span></span>
+                <p class="footer-desc">Pakistan's first AI-powered electronics marketplace. We bring you the finest tech, intelligently curated and delivered to your door.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#laptops">Laptops</a>
+                <a href="#smartphones">Smartphones</a>
+                <a href="#audio">Audio Gear</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Track Order</a>
+                <a href="#">Returns</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 IntelligentMart.AI — All Rights Reserved</p>
+            <p style="color:#64748B;">Designed for the next generation of tech buyers.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('CART_DATA')) || [];
+        const userName = localStorage.getItem('userName');
+        document.getElementById('userBtn').textContent = userName ? userName.split(' ')[0].toUpperCase() : 'LOGIN';
+        if (localStorage.getItem('adminToken')) document.getElementById('adminLink').style.display = 'inline';
+
+        function handleAuthClick() {
+            if (localStorage.getItem('token')) {
+                localStorage.removeItem('token'); localStorage.removeItem('userName'); localStorage.removeItem('userId');
+                window.location.reload();
+            } else { window.location.href = 'login.html'; }
+        }
+
+        function updateCartBadge() {
+            document.getElementById('cartCountBadge').textContent = cart.reduce((t,i) => t + i.quantity, 0);
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) existing.quantity += 1;
+            else cart.push({ name, price, quantity: 1 });
+            localStorage.setItem('CART_DATA', JSON.stringify(cart));
+            updateCartBadge();
+            alert(`✅ ${name} added to cart!`);
+        }
+
+        function goToDetail(name) {
+            window.location.href = `product-detail.html?product=${encodeURIComponent(name)}`;
+        }
+
+        function scrollTo(id) {
+            document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        updateCartBadge();
+    </script>
+</body>
+</html>

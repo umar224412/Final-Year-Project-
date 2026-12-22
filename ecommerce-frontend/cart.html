@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart — IntelligentMart.AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#020617] font-sans antialiased text-gray-200 min-h-screen flex flex-col justify-between">
+
+    <header class="w-full border-b border-white/5 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <span class="text-xl font-black tracking-widest text-white uppercase">IntelligentMart<span class="text-blue-500 text-xs font-bold tracking-normal lowercase">.ai</span></span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-wider text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="cart.html" class="text-blue-500">Cart</a>
+            </nav>
+            <div class="flex items-center space-x-6 text-gray-300">
+                <span id="headerUserName" class="text-xs font-semibold uppercase tracking-wider text-white">Guest</span>
+                <a href="cart.html" class="relative text-sm text-blue-400">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCountBadge" class="absolute -top-2 -right-2.5 bg-blue-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-6 py-12 flex-1 grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <div class="lg:col-span-2 space-y-8">
+
+            <!-- Cart Items -->
+            <div class="space-y-6">
+                <h2 class="text-xl font-black uppercase text-white tracking-tight flex items-center justify-between">
+                    <span>Your Cart</span>
+                    <button onclick="clearCart()" class="text-[10px] text-red-400 border border-red-500/10 bg-red-500/5 px-2 py-1 rounded-md hover:bg-red-500 hover:text-white transition cursor-pointer">Clear Cart</button>
+                </h2>
+                <div id="cartItemsContainer" class="space-y-4"></div>
+            </div>
+
+            <!-- Delivery Form -->
+            <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-6 space-y-4">
+                <h3 class="text-sm font-black uppercase text-white tracking-wider flex items-center space-x-2">
+                    <i class="fas fa-truck text-blue-500"></i>
+                    <span>Delivery Details</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Full Name</label>
+                        <input type="text" id="dName" placeholder="Enter your full name" class="w-full bg-slate-950 border border-white/5 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Phone Number</label>
+                        <input type="tel" id="dPhone" placeholder="+92 300 0000000" class="w-full bg-slate-950 border border-white/5 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">City</label>
+                        <input type="text" id="dCity" placeholder="Enter your city" class="w-full bg-slate-950 border border-white/5 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Street Address</label>
+                        <textarea id="dAddress" rows="2" placeholder="House No., Street, Area, District..." class="w-full bg-slate-950 border border-white/5 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="md:col-span-2">
+                        <label class="text-[10px] uppercase font-bold text-gray-400 block mb-2">Payment Method</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- COD -->
+                            <label class="payment-option cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="cod" checked class="hidden" onchange="switchPayment('cod')">
+                                <div id="opt-cod" class="border-2 border-blue-500 bg-blue-500/10 rounded-xl p-4 flex items-center space-x-3 transition">
+                                    <i class="fas fa-money-bill-wave text-blue-400 text-lg"></i>
+                                    <div>
+                                        <p class="text-xs font-black text-white">Cash on Delivery</p>
+                                        <p class="text-[10px] text-gray-400">Pay when you receive</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <!-- Card -->
+                            <label class="payment-option cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="card" class="hidden" onchange="switchPayment('card')">
+                                <div id="opt-card" class="border-2 border-white/10 bg-slate-900 rounded-xl p-4 flex items-center space-x-3 transition">
+                                    <i class="fas fa-credit-card text-gray-400 text-lg"></i>
+                                    <div>
+                                        <p class="text-xs font-black text-white">Credit / Debit Card</p>
+                                        <p class="text-[10px] text-gray-400">Visa, Mastercard, etc.</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Card Details (hidden by default) -->
+                    <div id="cardDetails" class="md:col-span-2 hidden space-y-3 bg-slate-950 border border-white/5 rounded-xl p-4">
+                        <p class="text-xs font-black uppercase text-white tracking-wider mb-2"><i class="fas fa-lock text-blue-400 mr-1"></i> Secure Card Payment</p>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Cardholder Name</label>
+                            <input type="text" id="cardName" placeholder="Name on card" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500" oninput="formatCardNumber(this)">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Expiry Date</label>
+                                <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500" oninput="formatExpiry(this)">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">CVV</label>
+                                <input type="password" id="cardCvv" placeholder="•••" maxlength="3" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-gray-500"><i class="fas fa-shield-alt text-green-400 mr-1"></i> Your card information is encrypted and secure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="space-y-6">
+            <!-- Points -->
+            <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-6 space-y-4">
+                <h3 class="text-xs font-black uppercase text-white tracking-wider flex items-center space-x-2">
+                    <i class="fas fa-gift text-blue-500"></i><span>Loyalty Points</span>
+                </h3>
+                <div class="bg-slate-950 p-4 rounded-xl border border-white/5 flex justify-between items-center">
+                    <div>
+                        <p class="text-[10px] uppercase font-bold text-gray-400">Available Points</p>
+                        <p id="availablePointsDisplay" class="text-lg font-black text-white">0</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] uppercase font-bold text-gray-400">Value</p>
+                        <p class="text-xs font-bold text-blue-400">1 Point = Rs 1</p>
+                    </div>
+                </div>
+                <div id="redeemActionArea">
+                    <button onclick="applyPointsDiscount()" class="w-full bg-blue-600/10 hover:bg-blue-600 border border-blue-500/20 text-blue-400 hover:text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer">
+                        Redeem Points
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bill -->
+            <div class="bg-slate-900/60 border border-white/5 rounded-2xl p-6 space-y-4">
+                <h3 class="text-xs font-black uppercase text-white tracking-wider">Order Summary</h3>
+                <div class="space-y-2 border-b border-white/5 pb-4 text-xs">
+                    <div class="flex justify-between text-gray-400">
+                        <span>Subtotal</span>
+                        <span id="subtotalPrice" class="font-mono text-white">Rs 0</span>
+                    </div>
+                    <div class="flex justify-between text-gray-400">
+                        <span>Points Discount</span>
+                        <span id="discountPrice" class="font-mono text-red-400">- Rs 0</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center font-bold">
+                    <span class="text-xs uppercase tracking-wider text-white">Total</span>
+                    <span id="totalPrice" class="text-xl font-black text-blue-500 font-mono">Rs 0</span>
+                </div>
+                <button onclick="executeCheckout()" class="w-full bg-white hover:bg-blue-600 text-black hover:text-white py-4 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer shadow-lg">
+                    Place Order
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full bg-slate-950 border-t border-white/5 py-8 text-center text-xs text-gray-500">
+        &copy; 2026 IntelligentMart.AI. All Rights Reserved.
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('CART_DATA')) || [];
+        let userPoints = parseInt(localStorage.getItem('USER_QUALITY_POINTS')) || 0;
+        let discountApplied = 0;
+        let pointsRedeemed = false;
+        let selectedPayment = 'cod';
+
+        document.getElementById('headerUserName').textContent = localStorage.getItem('userName') || 'Guest';
+        if (localStorage.getItem('userName')) {
+            document.getElementById('dName').value = localStorage.getItem('userName');
+        }
+
+        // ── Payment toggle ────────────────────────────────────────────
+        function switchPayment(method) {
+            selectedPayment = method;
+            document.getElementById('cardDetails').classList.toggle('hidden', method !== 'card');
+            document.getElementById('opt-cod').className  = `border-2 rounded-xl p-4 flex items-center space-x-3 transition ${method === 'cod'  ? 'border-blue-500 bg-blue-500/10' : 'border-white/10 bg-slate-900'}`;
+            document.getElementById('opt-card').className = `border-2 rounded-xl p-4 flex items-center space-x-3 transition ${method === 'card' ? 'border-blue-500 bg-blue-500/10' : 'border-white/10 bg-slate-900'}`;
+        }
+
+        // Card number format: 1234 5678 9012 3456
+        function formatCardNumber(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 16);
+            input.value = v.replace(/(.{4})/g, '$1 ').trim();
+        }
+
+        // Expiry format: MM / YY
+        function formatExpiry(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+            input.value = v;
+        }
+
+        // ── Render Cart ───────────────────────────────────────────────
+        function renderCart() {
+            document.getElementById('cartCountBadge').textContent = cart.reduce((t, i) => t + i.quantity, 0);
+            document.getElementById('availablePointsDisplay').textContent = userPoints;
+            const container = document.getElementById('cartItemsContainer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-slate-900/20 border border-dashed border-white/5 rounded-2xl">
+                        <i class="fas fa-shopping-bag text-gray-600 text-2xl mb-2"></i>
+                        <p class="text-xs text-gray-500">Your cart is empty</p>
+                        <a href="index.html" class="text-xs text-blue-400 hover:underline mt-2 block">Continue Shopping</a>
+                    </div>`;
+                document.getElementById('subtotalPrice').textContent = 'Rs 0';
+                document.getElementById('discountPrice').textContent = '- Rs 0';
+                document.getElementById('totalPrice').textContent = 'Rs 0';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, i) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                return `
+                <div class="bg-slate-900/40 border border-white/5 rounded-xl p-4">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="text-sm font-black text-white uppercase">${item.name}</h4>
+                            <p class="text-xs text-gray-400 font-mono">Rs ${item.price.toLocaleString()} per unit</p>
+                        </div>
+                        <button onclick="removeItem(${i})" class="text-gray-500 hover:text-red-400 transition text-xs">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <!-- Quantity Selector -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-3 bg-slate-950 border border-white/10 rounded-xl px-3 py-1.5">
+                            <button onclick="changeQty(${i}, -1)" class="text-gray-400 hover:text-white text-sm font-black w-5 text-center transition">−</button>
+                            <span class="text-xs font-black text-white w-6 text-center">${item.quantity}</span>
+                            <button onclick="changeQty(${i}, +1)" class="text-gray-400 hover:text-white text-sm font-black w-5 text-center transition">+</button>
+                        </div>
+                        <span class="text-sm font-black text-blue-400 font-mono">Rs ${itemTotal.toLocaleString()}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const finalTotal = Math.max(0, subtotal - discountApplied);
+            document.getElementById('subtotalPrice').textContent = `Rs ${subtotal.toLocaleString()}`;
+            document.getElementById('discountPrice').textContent = `- Rs ${discountApplied.toLocaleString()}`;
+            document.getElementById('totalPrice').textContent = `Rs ${finalTotal.toLocaleString()}`;
+        }
+
+        // ── Quantity Change ───────────────────────────────────────────
+        function changeQty(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                removeItem(index);
+                return;
+            }
+            localStorage.setItem('CART_DATA', JSON.stringify(cart));
+            // Reset points if quantity changes
+            if (pointsRedeemed) {
+                userPoints = discountApplied;
+                localStorage.setItem('USER_QUALITY_POINTS', userPoints);
+                discountApplied = 0;
+                pointsRedeemed = false;
+                document.getElementById('redeemActionArea').innerHTML = `
+                    <button onclick="applyPointsDiscount()" class="w-full bg-blue-600/10 hover:bg-blue-600 border border-blue-500/20 text-blue-400 hover:text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer">
+                        Redeem Points
+                    </button>`;
+            }
+            renderCart();
+        }
+
+        // ── Points Discount ───────────────────────────────────────────
+        function applyPointsDiscount() {
+            if (cart.length === 0) return alert('Your cart is empty.');
+            if (userPoints <= 0) return alert('You have no reward points to redeem.');
+            discountApplied = userPoints;
+            pointsRedeemed = true;
+            userPoints = 0;
+            localStorage.setItem('USER_QUALITY_POINTS', 0);
+            document.getElementById('redeemActionArea').innerHTML = `
+                <div class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold text-center py-2.5 rounded-xl">
+                    <i class="fas fa-check-circle mr-1"></i> Reward Points Applied Successfully!
+                </div>`;
+            renderCart();
+        }
+
+        // ── Checkout ──────────────────────────────────────────────────
+        async function executeCheckout() {
+            if (cart.length === 0) return alert('Your cart is empty.');
+
+            const name    = document.getElementById('dName').value.trim();
+            const phone   = document.getElementById('dPhone').value.trim();
+            const city    = document.getElementById('dCity').value.trim();
+            const address = document.getElementById('dAddress').value.trim();
+
+            if (!name || !phone || !city || !address)
+                return alert('Please complete all delivery details.');
+
+            // Card validation
+            if (selectedPayment === 'card') {
+                const cardName   = document.getElementById('cardName').value.trim();
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const cardExpiry = document.getElementById('cardExpiry').value.trim();
+                const cardCvv    = document.getElementById('cardCvv').value.trim();
+
+                if (!cardName || cardNumber.length < 16 || !cardExpiry || cardCvv.length < 3)
+                    return alert('Please enter valid card details.');
+            }
+
+            try {
+                const res = await fetch('/api/orders/place', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: localStorage.getItem('userId') || null,
+                        items: cart,
+                        customerName: name,
+                        phone, city, address,
+                        payment: selectedPayment
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('✅ Order placed successfully! We will deliver soon.');
+                    cart = [];
+                    localStorage.removeItem('CART_DATA');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Order failed: ' + data.message);
+                }
+            } catch {
+                alert('Unable to connect to server. Please try again.');
+            }
+        }
+
+        // ── Remove / Clear ────────────────────────────────────────────
+        function removeItem(index) {
+            if (pointsRedeemed) {
+                userPoints = discountApplied;
+                localStorage.setItem('USER_QUALITY_POINTS', userPoints);
+                discountApplied = 0;
+                pointsRedeemed = false;
+            }
+            cart.splice(index, 1);
+            localStorage.setItem('CART_DATA', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function clearCart() {
+            if (pointsRedeemed) {
+                userPoints = discountApplied;
+                localStorage.setItem('USER_QUALITY_POINTS', userPoints);
+            }
+            cart = [];
+            localStorage.removeItem('CART_DATA');
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

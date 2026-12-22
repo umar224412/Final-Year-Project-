@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail — IntelligentMart.AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#020617] font-sans antialiased text-gray-200 min-h-screen flex flex-col justify-between">
+
+    <header class="w-full border-b border-white/5 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <span class="text-xl font-black tracking-widest text-white uppercase">IntelligentMart<span class="text-blue-500 text-xs font-bold tracking-normal lowercase">.ai</span></span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-wider text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="cart.html" class="hover:text-white transition">Cart</a>
+            </nav>
+            <div class="flex items-center space-x-6 text-gray-300">
+                <div class="bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-lg flex items-center space-x-2 text-xs font-bold text-blue-400">
+                    <i class="fas fa-coins"></i>
+                    <span>Points: <span id="userPointsDisplay">0</span></span>
+                </div>
+                <span id="headerUserName" class="text-xs font-semibold uppercase tracking-wider text-white">Guest</span>
+                <a href="cart.html" class="relative text-sm text-blue-400">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCountBadge" class="absolute -top-2 -right-2.5 bg-blue-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Info -->
+    <main class="max-w-7xl w-full mx-auto px-6 py-12 flex-1 grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="bg-slate-900/60 border border-white/5 rounded-3xl p-6 flex items-center justify-center h-[400px]">
+            <img id="productImage" src="" alt="Product" class="max-h-full max-w-full object-cover rounded-2xl shadow-2xl">
+        </div>
+        <div class="flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+                <span id="productCategory" class="text-xs font-bold text-blue-400 uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-full">Category</span>
+                <h1 id="productTitle" class="text-3xl font-black uppercase text-white tracking-tight">Loading...</h1>
+                <p id="productPrice" class="text-xl font-black text-blue-500">Rs 0</p>
+                <div class="border-t border-white/5 pt-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Specifications</h3>
+                    <p id="productSpecs" class="text-sm text-gray-300 leading-relaxed">Loading...</p>
+                </div>
+            </div>
+            <button id="addBtn" onclick="addCurrentToCart()" class="bg-white hover:bg-blue-600 text-black hover:text-white w-full py-4 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer shadow-lg">
+                Add to Cart
+            </button>
+        </div>
+    </main>
+
+    <!-- FEEDBACK SECTION -->
+    <section class="max-w-7xl w-full mx-auto px-6 pb-16 border-t border-white/5 pt-10">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+            <!-- LEFT: Submit Feedback Form -->
+            <div class="lg:col-span-2">
+                <!-- Form Panel -->
+                <div id="feedbackFormPanel" class="bg-slate-900/40 border border-white/5 rounded-2xl p-8 space-y-5">
+                    <div>
+                        <h3 class="text-lg font-black uppercase text-white tracking-wider">Write a Review</h3>
+                        <p class="text-xs text-gray-400 mt-1">Share your experience and earn <span class="text-blue-400 font-bold">+50 Points</span></p>
+                    </div>
+
+                    <div id="feedbackMsg" class="hidden text-xs text-center py-3 px-4 rounded-xl font-semibold"></div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Logged in as</label>
+                            <input type="text" id="reviewerName" class="w-full bg-slate-950 border border-white/5 rounded-xl px-4 py-3 text-sm text-white" disabled value="Guest">
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-2">Your Rating</label>
+                            <div class="flex space-x-2" id="starRating">
+                                <button onclick="setRating(1)" class="star-btn text-2xl text-gray-600 hover:text-yellow-400 transition" data-val="1">★</button>
+                                <button onclick="setRating(2)" class="star-btn text-2xl text-gray-600 hover:text-yellow-400 transition" data-val="2">★</button>
+                                <button onclick="setRating(3)" class="star-btn text-2xl text-gray-600 hover:text-yellow-400 transition" data-val="3">★</button>
+                                <button onclick="setRating(4)" class="star-btn text-2xl text-gray-600 hover:text-yellow-400 transition" data-val="4">★</button>
+                                <button onclick="setRating(5)" class="star-btn text-2xl text-gray-600 hover:text-yellow-400 transition" data-val="5">★</button>
+                            </div>
+                            <input type="hidden" id="reviewRating" value="5">
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Your Review</label>
+                            <textarea id="reviewText" rows="5" placeholder="Write your honest review here..." class="w-full bg-slate-950 border border-white/5 rounded-xl px-4 py-3 text-sm text-white resize-none focus:outline-none focus:border-blue-500"></textarea>
+                        </div>
+
+                        <button onclick="handleFeedbackSubmit()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition">
+                            Submit Review &amp; Earn +50 Points
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Already Reviewed Panel (hidden by default) -->
+                <div id="alreadyReviewedPanel" class="hidden bg-slate-900/40 border border-white/5 rounded-2xl p-8 text-center space-y-4">
+                    <div class="w-16 h-16 bg-green-500/10 border border-green-500/20 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-check-circle text-green-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-black uppercase text-white">Review Submitted!</h3>
+                    <p class="text-sm text-gray-400">You have already reviewed this product. Thank you for your feedback!</p>
+                    <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl px-4 py-3">
+                        <p class="text-xs text-blue-400 font-bold">+50 Points have been added to your account</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Customer Reviews -->
+            <div class="lg:col-span-3 space-y-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <h3 class="text-lg font-black uppercase text-white tracking-wider">Customer Reviews</h3>
+                        <span id="avgRating" class="hidden items-center space-x-1 text-sm font-bold text-yellow-400"></span>
+                    </div>
+                    <span id="reviewCount" class="text-xs text-gray-400 bg-slate-800 px-3 py-1 rounded-full"></span>
+                </div>
+                <div id="feedbackContainer" class="space-y-4 max-h-[600px] overflow-y-auto pr-1">
+                    <p class="text-xs text-gray-500">Loading reviews...</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="w-full bg-slate-950 border-t border-white/5 py-8 text-center text-xs text-gray-500">
+        &copy; 2026 IntelligentMart.AI. All Rights Reserved.
+    </footer>
+
+    <script>
+        const PRODUCTS = {
+            "Neural Book Pro":       { price: 249999, cat: "Laptops",     specs: "M4 Ultra Chip, 32GB RAM, 1TB SSD.",            img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80" },
+            "CyberBlade 16":         { price: 385000, cat: "Laptops",     specs: "Intel Core Ultra 9, RTX 5080, 240Hz OLED.",     img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=500&q=80" },
+            "Matrix Air Slim":       { price: 195000, cat: "Laptops",     specs: "AMD Ryzen AI 9, Silent Fan, 24Hr Battery.",     img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=500&q=80" },
+            "Quantum Workstation v5":{ price: 520000, cat: "Laptops",     specs: "Dual Xeon Processors, 128GB ECC RAM.",          img: "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=500&q=80" },
+            "HyperPhone X1":         { price: 189000, cat: "Smartphones", specs: "Snapdragon 8 Elite, 6.7\" 120Hz OLED, 200MP.", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" },
+            "Nova Fold Z":           { price: 340000, cat: "Smartphones", specs: "Foldable AMOLED, 12GB RAM, 5000mAh.",           img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80" },
+            "CyberSound Audio Pods": { price: 24500,  cat: "Audio",       specs: "Spatial Audio, ANC, 60Hr Battery.",            img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80" },
+            "Sonic Boom Over-Ear":   { price: 58000,  cat: "Audio",       specs: "Hybrid ANC, 40mm Beryllium Transducers.",      img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80" },
+            "Pulse Buds Zero":       { price: 14000,  cat: "Audio",       specs: "Ultra-Light, IPX7, Biomimetic Sound.",         img: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=500&q=80" },
+            "Helix Soundbar Matrix": { price: 89000,  cat: "Audio",       specs: "7.1.2 Surround, Deep Bass Sub-System.",        img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80" },
+            "Acoustic Core Studio":  { price: 120000, cat: "Audio",       specs: "Pro Monitor, XLR/Wireless Switch.",            img: "https://images.unsplash.com/photo-1762342210626-b2ffdefad170?auto=format&fit=crop&w=500&q=80" },
+        };
+
+        const urlParams   = new URLSearchParams(window.location.search);
+        const productName = urlParams.get('product') || 'Neural Book Pro';
+        const product     = PRODUCTS[productName];
+        const userName    = localStorage.getItem('userName') || 'Guest';
+        const userId      = localStorage.getItem('userId');
+
+        // Header
+        document.getElementById('headerUserName').textContent = userName;
+        document.getElementById('reviewerName').value = userName;
+        document.getElementById('userPointsDisplay').textContent = localStorage.getItem('USER_QUALITY_POINTS') || 0;
+
+        // Cart badge
+        const cart = JSON.parse(localStorage.getItem('CART_DATA')) || [];
+        document.getElementById('cartCountBadge').textContent = cart.reduce((t, i) => t + i.quantity, 0);
+
+        // Render product
+        if (product) {
+            document.title = productName + " — IntelligentMart.AI";
+            document.getElementById('productTitle').textContent = productName;
+            document.getElementById('productCategory').textContent = product.cat;
+            document.getElementById('productPrice').textContent = `Rs ${product.price.toLocaleString()}`;
+            document.getElementById('productSpecs').textContent = product.specs;
+            document.getElementById('productImage').src = product.img;
+        } else {
+            document.getElementById('productTitle').textContent = 'Product not found';
+        }
+
+        // ── Star Rating ───────────────────────────────────────────────
+        let selectedRating = 5;
+        setRating(5); // default 5 stars
+
+        function setRating(val) {
+            selectedRating = val;
+            document.getElementById('reviewRating').value = val;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                btn.classList.toggle('text-yellow-400', parseInt(btn.dataset.val) <= val);
+                btn.classList.toggle('text-gray-600',   parseInt(btn.dataset.val) > val);
+            });
+        }
+
+        // ── Add to Cart ───────────────────────────────────────────────
+        function addCurrentToCart() {
+            if (!product) return;
+            const cartData = JSON.parse(localStorage.getItem('CART_DATA')) || [];
+            const existing = cartData.find(i => i.name === productName);
+            if (existing) existing.quantity += 1;
+            else cartData.push({ name: productName, price: product.price, quantity: 1 });
+            localStorage.setItem('CART_DATA', JSON.stringify(cartData));
+            alert(`✅ ${productName} has been added to your cart!`);
+        }
+
+        // ── Check if already reviewed ─────────────────────────────────
+        function checkAlreadyReviewed(reviews) {
+            if (!userId) return false;
+            return reviews.some(r => String(r.UserID) === String(userId));
+        }
+
+        // ── Feedback Submit ───────────────────────────────────────────
+        async function handleFeedbackSubmit() {
+            if (!userId) {
+                showFeedbackMsg('Please log in to submit a review', true);
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+
+            const reviewText = document.getElementById('reviewText').value.trim();
+            if (!reviewText) return showFeedbackMsg('Please write your review before submitting', true);
+
+            const payload = {
+                userId: parseInt(userId),
+                productId: getProductId(productName),
+                rating: selectedRating,
+                reviewText
+            };
+
+            try {
+                const res = await fetch('/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    const pts = parseInt(localStorage.getItem('USER_QUALITY_POINTS') || 0) + 50;
+                    localStorage.setItem('USER_QUALITY_POINTS', pts);
+                    document.getElementById('userPointsDisplay').textContent = pts;
+
+                    // Hide form, show already reviewed panel
+                    document.getElementById('feedbackFormPanel').classList.add('hidden');
+                    document.getElementById('alreadyReviewedPanel').classList.remove('hidden');
+
+                    loadFeedback();
+                } else {
+                    showFeedbackMsg(data.message || 'Something went wrong. Please try again.', true);
+                }
+            } catch {
+                showFeedbackMsg('Unable to connect to server. Please try again.', true);
+            }
+        }
+
+        function showFeedbackMsg(text, isError = false) {
+            const el = document.getElementById('feedbackMsg');
+            el.textContent = text;
+            el.className = `text-xs text-center py-3 px-4 rounded-xl font-semibold ${isError ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 'bg-green-500/10 text-green-400 border border-green-500/20'}`;
+            el.classList.remove('hidden');
+            if (!isError) setTimeout(() => el.classList.add('hidden'), 4000);
+        }
+
+        // FIX: The old indexOf + 1 mapping could mismatch database IDs when
+        // products were added or deleted. The real ProductID is now fetched
+        // from the database via the /api/products/name/:name route.
+        let dbProductId = null;
+
+        async function resolveProductId(name) {
+            try {
+                const res = await fetch(`/api/products/name/${encodeURIComponent(name)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.ProductID) {
+                        dbProductId = data.ProductID;
+                        return dbProductId;
+                    }
+                }
+            } catch { /* fall back to local mapping if the server is unreachable */ }
+            // Fallback: legacy mapping (matches the seeded database order)
+            dbProductId = Object.keys(PRODUCTS).indexOf(name) + 1;
+            return dbProductId;
+        }
+
+        function getProductId(name) {
+            return dbProductId || (Object.keys(PRODUCTS).indexOf(name) + 1);
+        }
+
+        // ── Load Feedback ─────────────────────────────────────────────
+        async function loadFeedback() {
+            const productId = getProductId(productName);
+            const container = document.getElementById('feedbackContainer');
+            try {
+                const res = await fetch(`/api/feedback/${productId}`);
+                const reviews = await res.json();
+
+                // Update review count
+                document.getElementById('reviewCount').textContent = reviews.length
+                    ? `${reviews.length} Review${reviews.length > 1 ? 's' : ''}`
+                    : '';
+
+                // Update average rating
+                const avgEl = document.getElementById('avgRating');
+                if (reviews.length) {
+                    const avg = reviews.reduce((sum, r) => sum + r.Rating, 0) / reviews.length;
+                    avgEl.innerHTML = `<i class="fas fa-star"></i> <span>${avg.toFixed(1)}</span>`;
+                    avgEl.classList.remove('hidden');
+                    avgEl.classList.add('flex');
+                } else {
+                    avgEl.classList.add('hidden');
+                }
+
+                // Check if current user already reviewed — hide form
+                if (userId && checkAlreadyReviewed(reviews)) {
+                    document.getElementById('feedbackFormPanel').classList.add('hidden');
+                    document.getElementById('alreadyReviewedPanel').classList.remove('hidden');
+                }
+
+                if (!reviews.length) {
+                    container.innerHTML = `
+                        <div class="text-center py-12 bg-slate-900/20 border border-dashed border-white/5 rounded-2xl">
+                            <i class="fas fa-comment-slash text-gray-600 text-2xl mb-3"></i>
+                            <p class="text-sm text-gray-500">No reviews yet.</p>
+                            <p class="text-xs text-gray-600 mt-1">Be the first to share your experience!</p>
+                        </div>`;
+                    return;
+                }
+
+                container.innerHTML = reviews.map(r => `
+                    <div class="bg-slate-900/40 border border-white/5 rounded-xl p-5 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center text-xs font-black text-blue-400">
+                                    ${(r.UserName || 'U')[0].toUpperCase()}
+                                </div>
+                                <span class="text-sm font-bold text-white">${r.UserName || 'Anonymous'}</span>
+                            </div>
+                            <div class="flex items-center space-x-0.5 text-yellow-400">
+                                ${'<i class="fas fa-star text-xs"></i>'.repeat(r.Rating)}
+                                ${'<i class="fas fa-star text-xs text-gray-700"></i>'.repeat(5 - r.Rating)}
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">${r.ReviewText}</p>
+                        <span class="inline-block text-[10px] px-3 py-1 rounded-full font-bold
+                            ${r.Sentiment === 'Positive' ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
+                              r.Sentiment === 'Negative' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
+                              'bg-gray-500/10 text-gray-400 border border-gray-500/20'}">
+                            ${r.Sentiment === 'Positive' ? '👍 Positive' : r.Sentiment === 'Negative' ? '👎 Negative' : '😐 Neutral'}
+                        </span>
+                    </div>
+                `).join('');
+            } catch {
+                container.innerHTML = '<p class="text-xs text-red-400">Failed to load reviews. Please refresh the page.</p>';
+            }
+        }
+
+        // Init: resolve the real ProductID first, then load feedback
+        (async () => {
+            await resolveProductId(productName);
+            loadFeedback();
+        })();
+    </script>
+</body>
+</html>

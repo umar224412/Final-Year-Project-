@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Portal — IntelligentMart.AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 font-sans antialiased text-gray-200 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-10 pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-600 rounded-full blur-3xl opacity-10 pointer-events-none"></div>
+
+    <div class="w-full px-6 py-4 max-w-7xl mx-auto flex justify-between items-center relative z-10">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.href='index.html'">
+            <span class="text-sm font-black tracking-wider text-white">IntelligentMart<span class="text-blue-500">.AI</span></span>
+        </div>
+        <a href="index.html" class="text-xs font-bold text-slate-400 hover:text-white transition flex items-center space-x-1">
+            <i class="fas fa-arrow-left text-[10px]"></i> <span>Back to Shop</span>
+        </a>
+    </div>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-12 relative z-10">
+        <div class="w-full max-w-md bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-800 p-8 shadow-2xl">
+
+            <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800/60 mb-8 text-xs font-bold uppercase tracking-wider">
+                <button id="tab-login" onclick="switchTab('login')" class="flex-1 py-3 rounded-lg text-center bg-blue-600 text-white transition-all cursor-pointer">
+                    <i class="fas fa-sign-in-alt mr-1.5"></i> Login
+                </button>
+                <button id="tab-register" onclick="switchTab('register')" class="flex-1 py-3 rounded-lg text-center text-slate-400 hover:text-white transition-all cursor-pointer">
+                    <i class="fas fa-user-plus mr-1.5"></i> Register
+                </button>
+            </div>
+
+            <!-- Message Box -->
+            <div id="msgBox" class="hidden text-xs text-center py-2 px-4 rounded-xl mb-4 font-semibold"></div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm" class="space-y-5">
+                <div class="space-y-1">
+                    <label class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Email Address</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="email" id="loginEmail" placeholder="name@example.com"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Password</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="password" id="loginPassword" placeholder="••••••••"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                    </div>
+                </div>
+                <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-wider py-3.5 rounded-xl transition mt-2 cursor-pointer">
+                    Sign In &rarr;
+                </button>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="registerForm" class="space-y-5 hidden">
+                <div class="space-y-1">
+                    <label class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Full Name</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="text" id="regName" placeholder="John Doe"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Email Address</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="email" id="regEmail" placeholder="name@example.com"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Password</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-4 top-3.5 text-slate-500 text-sm"></i>
+                        <input type="password" id="regPassword" placeholder="••••••••"
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-slate-600 outline-none transition">
+                    </div>
+                </div>
+                <button onclick="handleRegister()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider py-3.5 rounded-xl transition mt-2 cursor-pointer">
+                    Create Account &rarr;
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full py-6 text-center text-xs text-slate-600 border-t border-slate-900 relative z-10">
+        &copy; 2026 IntelligentMart.AI
+    </footer>
+
+    <script>
+        // Redirect to home if already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = 'index.html';
+        }
+
+        function showMsg(text, isError = false) {
+            const box = document.getElementById('msgBox');
+            box.textContent = text;
+            box.className = `text-xs text-center py-2 px-4 rounded-xl mb-4 font-semibold ${isError ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 'bg-green-500/10 text-green-400 border border-green-500/20'}`;
+            box.classList.remove('hidden');
+        }
+
+        function switchTab(view) {
+            const isLogin = view === 'login';
+            document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+            document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login').className = `flex-1 py-3 rounded-lg text-center transition-all cursor-pointer ${isLogin ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}`;
+            document.getElementById('tab-register').className = `flex-1 py-3 rounded-lg text-center transition-all cursor-pointer ${!isLogin ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}`;
+            document.getElementById('msgBox').classList.add('hidden');
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) return showMsg('Please enter your email and password', true);
+
+            try {
+                const res = await fetch('/api/users/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('userName', data.user.name);
+                    localStorage.setItem('userId', data.user.id);
+                    showMsg('Login successful! Redirecting...');
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                } else {
+                    showMsg(data.message || 'Invalid credentials. Please try again.', true);
+                }
+            } catch {
+                showMsg('Unable to connect to server. Please try again.', true);
+            }
+        }
+
+        async function handleRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !email || !password) return showMsg('Please fill in all required fields', true);
+            if (password.length < 6) return showMsg('Password must be at least 6 characters', true);
+
+            try {
+                const res = await fetch('/api/users/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showMsg('Account created successfully! Please sign in.');
+                    setTimeout(() => switchTab('login'), 1500);
+                } else {
+                    showMsg(data.message || 'Registration failed. Please try again.', true);
+                }
+            } catch {
+                showMsg('Unable to connect to server. Please try again.', true);
+            }
+        }
+
+        // Enter key support
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            if (!document.getElementById('loginForm').classList.contains('hidden')) handleLogin();
+            else handleRegister();
+        });
+    </script>
+</body>
+</html>
